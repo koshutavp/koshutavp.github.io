@@ -61,7 +61,8 @@
         }
 
         .btn-share,
-        .btn-donate-top {
+        .btn-donate-top,
+        .btn-feedback {
             border-radius: 20px;
             padding: 9px 20px;
             font-size: 0.95rem;
@@ -69,6 +70,9 @@
             cursor: pointer;
             text-decoration: none;
             transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .btn-share {
@@ -91,6 +95,17 @@
         .btn-donate-top:hover {
             background-color: var(--donate-hover);
             border-color: var(--donate-hover);
+        }
+
+        .btn-feedback {
+            background-color: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #f8fafc;
+        }
+
+        .btn-feedback:hover {
+            background-color: rgba(15, 23, 42, 0.9);
+            border-color: #ffffff;
         }
 
         .apps-grid {
@@ -155,6 +170,87 @@
             white-space: pre-line;
         }
 
+        .lang-box {
+            background-color: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .lang-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .lang-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #f1f5f9;
+            font-size: 0.98rem;
+        }
+
+        .lang-toggle {
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #f8fafc;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .lang-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .lang-toggle .arrow {
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+
+        .lang-toggle[aria-expanded="true"] .arrow {
+            transform: rotate(180deg);
+        }
+
+        .lang-preview {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+        }
+
+        .lang-list {
+            display: none;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding-top: 4px;
+        }
+
+        .lang-list.open {
+            display: flex;
+        }
+
+        .lang-chip {
+            background-color: rgba(64, 98, 179, 0.24);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: #e2e8f0;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 0.84rem;
+        }
+
         .card-actions {
             display: flex;
             flex-wrap: wrap;
@@ -177,23 +273,6 @@
         .btn-playstore:hover {
             background-color: var(--accent-hover);
             color: #ffffff;
-        }
-
-        .btn-donate-card {
-            display: inline-block;
-            background-color: transparent;
-            color: #fbbf24;
-            border: 1px solid #fbbf24;
-            text-decoration: none;
-            padding: 11px 18px;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .btn-donate-card:hover {
-            background-color: var(--donate-color);
-            color: #0f172a;
         }
 
         .privacy-link {
@@ -220,13 +299,26 @@
             align-items: center;
         }
 
-        .footer-donate {
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .footer-donate,
+        .footer-mail {
             color: #fde68a;
             text-decoration: none;
             font-weight: 600;
         }
 
-        .footer-donate:hover {
+        .footer-mail {
+            color: #f8fafc;
+        }
+
+        .footer-donate:hover,
+        .footer-mail:hover {
             text-decoration: underline;
         }
 
@@ -249,6 +341,7 @@
         <div class="top-actions">
             <button class="btn-share" type="button" onclick="shareSite()">🔗 Поділитися сторінкою</button>
             <a class="btn-donate-top" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">💛 Підтримати донатом</a>
+            <a class="btn-feedback" href="mailto:koshutavp@gmail.com?subject=Зворотний%20зв%27язок%20щодо%20додатків%20KVP">✉️ Зворотний зв'язок</a>
         </div>
 
         <main class="apps-grid">
@@ -263,12 +356,22 @@
                     <p class="app-description">
                         Interface for the Elderly - KVP Launcher — це спрощена, надійна та інтуїтивно зрозуміла оболонка для Android, яка перетворює будь-який сучасний пристрій на зручний бабкофон. Додаток створено спеціально для користувачів похилого віку, людей із порушенням зору та всіх, кому важко орієнтуватися у стандартних заплутаних інтерфейсах смартфонів.
                     </p>
+
+                    <div class="lang-box" data-langs="en,bg,cs,de,el,es,fr,hu,it,nb-rNO,nl,pl,pt,ro,ru,sk,sl,sv,tr,da,fi,hr,sr,ja,ko,zh-rTW,hi,in,id,sw,ua">
+                        <div class="lang-header">
+                            <span class="lang-title">🌐 Доступні мови (<span class="lang-count">31</span>)</span>
+                            <button class="lang-toggle" type="button" aria-expanded="false" onclick="toggleLangs(this)">
+                                <span class="toggle-label">Показати всі мови</span>
+                                <span class="arrow">▾</span>
+                            </button>
+                        </div>
+                        <p class="lang-preview">Українська, Англійська, Болгарська, Гінді, Грецька, Данська та інші</p>
+                        <div class="lang-list" hidden></div>
+                    </div>
+
                     <div class="card-actions">
                         <a class="btn-playstore" href="https://play.google.com/store/apps/details?id=com.koshuta.interfacefortheelderly" target="_blank" rel="noopener noreferrer">
                             Завантажити в Google Play
-                        </a>
-                        <a class="btn-donate-card" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">
-                            Донат
                         </a>
                         <a class="privacy-link" href="https://koshutavp.github.io/kvp-launcher-privacy/uk/index.html" target="_blank" rel="noopener noreferrer">
                             Політика конфіденційності
@@ -289,12 +392,22 @@
 
                         Ласкаво просимо у True or Fake — захопливу інтелектуальну вікторину українською мовою, яка перевірить вашу ерудицію, логічне мислення та загальні знання. Це не просто звичайна гра з питаннями, а справжній виклик для вашого мозку, де кожен факт стає відкриттям!
                     </p>
+
+                    <div class="lang-box" data-langs="en,de,pl,pt,ru,ua">
+                        <div class="lang-header">
+                            <span class="lang-title">🌐 Доступні мови (<span class="lang-count">6</span>)</span>
+                            <button class="lang-toggle" type="button" aria-expanded="false" onclick="toggleLangs(this)">
+                                <span class="toggle-label">Показати всі мови</span>
+                                <span class="arrow">▾</span>
+                            </button>
+                        </div>
+                        <p class="lang-preview">Українська, Англійська, Німецька, Польська, Португальська та інша</p>
+                        <div class="lang-list" hidden></div>
+                    </div>
+
                     <div class="card-actions">
                         <a class="btn-playstore" href="https://play.google.com/store/apps/details?id=com.koshuta.trueorfake" target="_blank" rel="noopener noreferrer">
                             Завантажити в Google Play
-                        </a>
-                        <a class="btn-donate-card" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">
-                            Донат
                         </a>
                         <a class="privacy-link" href="https://koshutavp.github.io/kvp/TrueOrFake-privacy.html" target="_blank" rel="noopener noreferrer">
                             Політика конфіденційності
@@ -314,12 +427,22 @@
                     <p class="app-description">
                         Зручний інструмент для миттєвого контролю та «гарячого» перемикання Wi-Fi поверх усіх вікон на Android TV, медіаприставках і проекторах. Попереджає про втрату сигналу, дозволяє перезапустити адаптер чи змінити мережу пультом без закриття плеєра та підтримує кастомізацію іконки.
                     </p>
+
+                    <div class="lang-box" data-langs="en,bg,cs,de,el,es,fr,hu,it,nb-rNO,nl,pl,pt,ro,ru,sk,sl,sv,tr,da,fi,hr,sr,ja,ko,zh-rTW,hi,in,id,sw,ua">
+                        <div class="lang-header">
+                            <span class="lang-title">🌐 Доступні мови (<span class="lang-count">31</span>)</span>
+                            <button class="lang-toggle" type="button" aria-expanded="false" onclick="toggleLangs(this)">
+                                <span class="toggle-label">Показати всі мови</span>
+                                <span class="arrow">▾</span>
+                            </button>
+                        </div>
+                        <p class="lang-preview">Українська, Англійська, Болгарська, Гінді, Грецька, Данська та інші</p>
+                        <div class="lang-list" hidden></div>
+                    </div>
+
                     <div class="card-actions">
                         <a class="btn-playstore" href="https://play.google.com/store/apps/details?id=com.kvp.smart_wifi_tray" target="_blank" rel="noopener noreferrer">
                             Сторінка в Google Play
-                        </a>
-                        <a class="btn-donate-card" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">
-                            Донат
                         </a>
                         <a class="privacy-link" href="https://koshutavp.github.io/kvp/smart-wifi-tray-privacy/" target="_blank" rel="noopener noreferrer">
                             Політика конфіденційності
@@ -332,11 +455,76 @@
 
         <footer>
             <p>© 2026 Всі права захищено</p>
-            <a class="footer-donate" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">Підтримати розробку на Donatello</a>
+            <div class="footer-links">
+                <a class="footer-donate" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">Підтримати розробку на Donatello</a>
+                <a class="footer-mail" href="mailto:koshutavp@gmail.com">koshutavp@gmail.com</a>
+            </div>
         </footer>
     </div>
 
     <script>
+        const LANG_NAMES = {
+            "en": "Англійська",
+            "bg": "Болгарська",
+            "cs": "Чеська",
+            "de": "Німецька",
+            "el": "Грецька",
+            "es": "Іспанська",
+            "fr": "Французька",
+            "hu": "Угорська",
+            "it": "Італійська",
+            "nb-rNO": "Норвезька (букмол)",
+            "nl": "Нідерландська",
+            "pl": "Польська",
+            "pt": "Португальська",
+            "ro": "Румунська",
+            "ru": "Російська",
+            "sk": "Словацька",
+            "sl": "Словенська",
+            "sv": "Шведська",
+            "tr": "Турецька",
+            "da": "Данська",
+            "fi": "Фінська",
+            "hr": "Хорватська",
+            "sr": "Сербська",
+            "ja": "Японська",
+            "ko": "Корейська",
+            "zh-rTW": "Китайська (традиційна)",
+            "hi": "Гінді",
+            "in": "Індонезійська",
+            "id": "Індонезійська (id)",
+            "sw": "Суахілі",
+            "ua": "Українська"
+        };
+
+        document.querySelectorAll(".lang-box").forEach((box) => {
+            const codes = (box.dataset.langs || "").split(",").map((s) => s.trim()).filter(Boolean);
+            const countEl = box.querySelector(".lang-count");
+            const listEl = box.querySelector(".lang-list");
+
+            if (countEl) countEl.textContent = String(codes.length);
+
+            codes.forEach((code) => {
+                const chip = document.createElement("span");
+                chip.className = "lang-chip";
+                const name = LANG_NAMES[code] || code;
+                chip.textContent = `${name} (${code})`;
+                listEl.appendChild(chip);
+            });
+        });
+
+        function toggleLangs(button) {
+            const box = button.closest(".lang-box");
+            const listEl = box.querySelector(".lang-list");
+            const labelEl = button.querySelector(".toggle-label");
+            const isOpen = button.getAttribute("aria-expanded") === "true";
+
+            button.setAttribute("aria-expanded", String(!isOpen));
+            listEl.hidden = isOpen;
+            listEl.classList.toggle("open", !isOpen);
+            labelEl.textContent = isOpen ? "Показати всі мови" : "Згорнути список";
+        }
+
         function shareSite() {
             if (navigator.share) {
                 navigator.share({
