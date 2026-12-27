@@ -1,0 +1,6 @@
+{
+  "name": "KVP Apps — Додатки для Android",
+  "description": "Огляд Android-додатків та ігор KVP Apps у Google Play з можливістю завантаження, підтримки розробки та зворотного зв'язку.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
