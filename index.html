@@ -27,7 +27,61 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             line-height: 1.6;
-            padding: 20px;
+            padding: 84px 20px 20px; /* Відступ зверху під фіксований колонтитул */
+        }
+
+        /* Фіксований верхній колонтитул */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background-color: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .topbar-inner {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-color);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .topbar-feedback {
+            border-radius: 20px;
+            padding: 7px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #f8fafc;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .topbar-feedback:hover {
+            background-color: rgba(255, 255, 255, 0.22);
+            border-color: #ffffff;
         }
 
         .container {
@@ -37,7 +91,7 @@
 
         header {
             text-align: center;
-            padding: 40px 20px 20px;
+            padding: 30px 20px 20px;
         }
 
         header h1 {
@@ -61,8 +115,7 @@
         }
 
         .btn-share,
-        .btn-donate-top,
-        .btn-feedback {
+        .btn-donate-top {
             border-radius: 20px;
             padding: 9px 20px;
             font-size: 0.95rem;
@@ -95,17 +148,6 @@
         .btn-donate-top:hover {
             background-color: var(--donate-hover);
             border-color: var(--donate-hover);
-        }
-
-        .btn-feedback {
-            background-color: rgba(15, 23, 42, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            color: #f8fafc;
-        }
-
-        .btn-feedback:hover {
-            background-color: rgba(15, 23, 42, 0.9);
-            border-color: #ffffff;
         }
 
         .apps-grid {
@@ -286,9 +328,72 @@
             color: #ffffff;
         }
 
+        /* Блок електронної пошти для зв'язку */
+        .contact-card {
+            margin-top: 48px;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .contact-card h2 {
+            font-size: 1.35rem;
+            color: var(--text-color);
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-mailto,
+        .btn-copy-email {
+            border-radius: 10px;
+            padding: 11px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-mailto {
+            background-color: var(--accent-color);
+            color: #0f172a;
+            border: 1px solid var(--accent-color);
+        }
+
+        .btn-mailto:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+            color: #ffffff;
+        }
+
+        .btn-copy-email {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-copy-email:hover {
+            background-color: rgba(255, 255, 255, 0.18);
+            border-color: #ffffff;
+        }
+
         footer {
             text-align: center;
-            margin-top: 60px;
+            margin-top: 40px;
             padding: 24px 20px;
             color: #e2e8f0;
             font-size: 0.95rem;
@@ -299,26 +404,13 @@
             align-items: center;
         }
 
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 18px;
-        }
-
-        .footer-donate,
-        .footer-mail {
+        .footer-donate {
             color: #fde68a;
             text-decoration: none;
             font-weight: 600;
         }
 
-        .footer-mail {
-            color: #f8fafc;
-        }
-
-        .footer-donate:hover,
-        .footer-mail:hover {
+        .footer-donate:hover {
             text-decoration: underline;
         }
 
@@ -332,6 +424,15 @@
 </head>
 <body>
 
+    <nav class="topbar" aria-label="Верхня панель">
+        <div class="topbar-inner">
+            <a href="#" class="brand">KVP Apps</a>
+            <a class="topbar-feedback" href="mailto:koshutavp@gmail.com?subject=Зворотній%20зв%27язок%20KVP%20Apps">
+                ✉️ Зворотній зв'язок
+            </a>
+        </div>
+    </nav>
+
     <div class="container">
         <header>
             <h1>Ласкаво просимо!</h1>
@@ -341,7 +442,6 @@
         <div class="top-actions">
             <button class="btn-share" type="button" onclick="shareSite()">🔗 Поділитися сторінкою</button>
             <a class="btn-donate-top" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">💛 Підтримати донатом</a>
-            <a class="btn-feedback" href="mailto:koshutavp@gmail.com?subject=Зворотний%20зв%27язок%20щодо%20додатків%20KVP">✉️ Зворотний зв'язок</a>
         </div>
 
         <main class="apps-grid">
@@ -453,12 +553,21 @@
 
         </main>
 
+        <section class="contact-card" aria-label="Контакти">
+            <h2>Електронна пошта для зв’язку</h2>
+            <div class="contact-actions">
+                <a class="btn-mailto" href="mailto:koshutavp@gmail.com">
+                    ✉️ koshutavp@gmail.com
+                </a>
+                <button class="btn-copy-email" type="button" onclick="copyEmail(this)">
+                    📋 Копіювати
+                </button>
+            </div>
+        </section>
+
         <footer>
             <p>© 2026 Всі права захищено</p>
-            <div class="footer-links">
-                <a class="footer-donate" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">Підтримати розробку на Donatello</a>
-                <a class="footer-mail" href="mailto:koshutavp@gmail.com">koshutavp@gmail.com</a>
-            </div>
+            <a class="footer-donate" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">Підтримати розробку на Donatello</a>
         </footer>
     </div>
 
@@ -523,6 +632,20 @@
             listEl.hidden = isOpen;
             listEl.classList.toggle("open", !isOpen);
             labelEl.textContent = isOpen ? "Показати всі мови" : "Згорнути список";
+        }
+
+        function copyEmail(button) {
+            const email = "koshutavp@gmail.com";
+            const originalText = button.innerHTML;
+
+            navigator.clipboard.writeText(email).then(() => {
+                button.innerHTML = "✅ Скопійовано";
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                }, 2000);
+            }).catch(() => {
+                alert("Не вдалося скопіювати адресу: " + email);
+            });
         }
 
         function shareSite() {
