@@ -1,29 +1,353 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uk">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KVP Apps — Додатки та ігри для Android у Google Play</title>
-    <meta
-      name="description"
-      content="Огляд Android-додатків та ігор KVP Apps, доступних для завантаження в Google Play: Лаунчер для літніх людей, вікторина Правда чи Фейк та Smart Wi-Fi для Android TV і проекторів."
-    />
-    <meta property="og:title" content="KVP Apps — Додатки та ігри для Android у Google Play" />
-    <meta
-      property="og:description"
-      content="Практичні Android-додатки та інтелектуальні ігри українською мовою. Завантажуйте в Google Play або залиште відгук розробнику."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#F6F8FB] text-[#0F172A] antialiased selection:bg-[#1E40AF] selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наші Додатки & Ігри | Android Apps</title>
+    <style>
+        :root {
+            --bg-color: #4062b3;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-color: #ffffff;
+            --accent-hover: #0175c2;
+            --donate-color: #f59e0b;
+            --donate-hover: #d97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: #e2e8f0;
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .top-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 24px 0 40px;
+        }
+
+        .btn-share,
+        .btn-donate-top {
+            border-radius: 20px;
+            padding: 9px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-share {
+            background-color: rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: var(--text-color);
+        }
+
+        .btn-share:hover {
+            background-color: rgba(255, 255, 255, 0.16);
+            border-color: var(--text-color);
+        }
+
+        .btn-donate-top {
+            background-color: var(--donate-color);
+            border: 1px solid var(--donate-color);
+            color: #0f172a;
+        }
+
+        .btn-donate-top:hover {
+            background-color: var(--donate-hover);
+            border-color: var(--donate-hover);
+        }
+
+        .apps-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .app-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .banner-container {
+            width: 100%;
+            aspect-ratio: 1024 / 500;
+            background-color: #334155;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .banner-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .status-badge {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: rgba(245, 158, 11, 0.16);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .app-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .app-title {
+            font-size: 1.6rem;
+        }
+
+        .app-description {
+            color: var(--text-muted);
+            font-size: 1rem;
+            white-space: pre-line;
+        }
+
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .btn-playstore {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #000000;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-playstore:hover {
+            background-color: var(--accent-hover);
+            color: #ffffff;
+        }
+
+        .btn-donate-card {
+            display: inline-block;
+            background-color: transparent;
+            color: #fbbf24;
+            border: 1px solid #fbbf24;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-donate-card:hover {
+            background-color: var(--donate-color);
+            color: #0f172a;
+        }
+
+        .privacy-link {
+            color: #cbd5e1;
+            text-decoration: underline;
+            font-size: 0.95rem;
+            margin-left: auto;
+        }
+
+        .privacy-link:hover {
+            color: #ffffff;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 24px 20px;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .footer-donate {
+            color: #fde68a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-donate:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 640px) {
+            .privacy-link {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Ласкаво просимо!</h1>
+            <p>Пропонуємо огляд додатків, які створено нами та доступні для завантаження.</p>
+        </header>
+
+        <div class="top-actions">
+            <button class="btn-share" type="button" onclick="shareSite()">🔗 Поділитися сторінкою</button>
+            <a class="btn-donate-top" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">💛 Підтримати донатом</a>
+        </div>
+
+        <main class="apps-grid">
+
+            <!-- КАРТКА 1: ЛАУНЧЕР -->
+            <article class="app-card">
+                <div class="banner-container">
+                    <img src="banner_launcher_en.jpg" alt="Банер Лаунчер">
+                </div>
+                <div class="app-content">
+                    <h2 class="app-title">Лаунчер для літніх людей</h2>
+                    <p class="app-description">
+                        Interface for the Elderly - KVP Launcher — це спрощена, надійна та інтуїтивно зрозуміла оболонка для Android, яка перетворює будь-який сучасний пристрій на зручний бабкофон. Додаток створено спеціально для користувачів похилого віку, людей із порушенням зору та всіх, кому важко орієнтуватися у стандартних заплутаних інтерфейсах смартфонів.
+                    </p>
+                    <div class="card-actions">
+                        <a class="btn-playstore" href="https://play.google.com/store/apps/details?id=com.koshuta.interfacefortheelderly" target="_blank" rel="noopener noreferrer">
+                            Завантажити в Google Play
+                        </a>
+                        <a class="btn-donate-card" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">
+                            Донат
+                        </a>
+                        <a class="privacy-link" href="https://koshutavp.github.io/kvp-launcher-privacy/uk/index.html" target="_blank" rel="noopener noreferrer">
+                            Політика конфіденційності
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- КАРТКА 2: ГРА -->
+            <article class="app-card">
+                <div class="banner-container">
+                    <img src="banner_en.jpg" alt="Банер Гри">
+                </div>
+                <div class="app-content">
+                    <h2 class="app-title">Правда чи Фейк: Гра Вікторина</h2>
+                    <p class="app-description">
+                        Ви готові дізнатися, що насправді правда, а що — вправний фейк?
+
+                        Ласкаво просимо у True or Fake — захопливу інтелектуальну вікторину українською мовою, яка перевірить вашу ерудицію, логічне мислення та загальні знання. Це не просто звичайна гра з питаннями, а справжній виклик для вашого мозку, де кожен факт стає відкриттям!
+                    </p>
+                    <div class="card-actions">
+                        <a class="btn-playstore" href="https://play.google.com/store/apps/details?id=com.koshuta.trueorfake" target="_blank" rel="noopener noreferrer">
+                            Завантажити в Google Play
+                        </a>
+                        <a class="btn-donate-card" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">
+                            Донат
+                        </a>
+                        <a class="privacy-link" href="https://koshutavp.github.io/kvp/TrueOrFake-privacy.html" target="_blank" rel="noopener noreferrer">
+                            Політика конфіденційності
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- КАРТКА 3: НОВИЙ ДОДАТОК -->
+            <article class="app-card">
+                <div class="banner-container">
+                    <img src="banner_wifi_tray_en.jpg" alt="Банер Smart Wi-Fi - TV & Projector">
+                </div>
+                <div class="app-content">
+                    <span class="status-badge">Скоро з'явиться в Play Market</span>
+                    <h2 class="app-title">Smart Wi-Fi - TV &amp; Projector</h2>
+                    <p class="app-description">
+                        Зручний інструмент для миттєвого контролю та «гарячого» перемикання Wi-Fi поверх усіх вікон на Android TV, медіаприставках і проекторах. Попереджає про втрату сигналу, дозволяє перезапустити адаптер чи змінити мережу пультом без закриття плеєра та підтримує кастомізацію іконки.
+                    </p>
+                    <div class="card-actions">
+                        <a class="btn-playstore" href="https://play.google.com/store/apps/details?id=com.kvp.smart_wifi_tray" target="_blank" rel="noopener noreferrer">
+                            Сторінка в Google Play
+                        </a>
+                        <a class="btn-donate-card" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">
+                            Донат
+                        </a>
+                        <a class="privacy-link" href="https://koshutavp.github.io/kvp/smart-wifi-tray-privacy/" target="_blank" rel="noopener noreferrer">
+                            Політика конфіденційності
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </main>
+
+        <footer>
+            <p>© 2026 Всі права захищено</p>
+            <a class="footer-donate" href="https://donatello.to/kvp" target="_blank" rel="noopener noreferrer">Підтримати розробку на Donatello</a>
+        </footer>
+    </div>
+
+    <script>
+        function shareSite() {
+            if (navigator.share) {
+                navigator.share({
+                    title: document.title,
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert("Посилання скопійовано в буфер обміну!");
+            }
+        }
+    </script>
+</body>
 </html>
